@@ -42,7 +42,7 @@ function App() {
       setRoundResult({ type: 'win', mark: currentPlayer })
     } else if (nextBoard.every(Boolean)) {
       setScores((previous) => ({ ...previous, draws: previous.draws + 1 }))
-      setRoundResult({ type: 'draw' })
+      setRoundResult({ type: 'draw', mark: currentPlayer })
     } else {
       setCurrentPlayer((previous) => (previous === 'X' ? 'O' : 'X'))
     }
@@ -96,7 +96,7 @@ function App() {
         </div>
 
         <p className="status" aria-live="polite">
-          <span className={currentPlayer === 'X' ? 'status-dot x-dot' : 'status-dot o-dot'} />
+          <span className={`status-dot ${roundResult?.type === 'draw' ? 'draw-dot' : currentPlayer === 'X' ? 'x-dot' : 'o-dot'}`} />
           {status}
         </p>
 

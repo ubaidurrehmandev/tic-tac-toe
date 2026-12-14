@@ -132,6 +132,7 @@ h1 {
 
 .x-dot { background: var(--green); }
 .o-dot { background: var(--coral); }
+.draw-dot { background: var(--muted); }
 
 .board {
   aspect-ratio: 1;
